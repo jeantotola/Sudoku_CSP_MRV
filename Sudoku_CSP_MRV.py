@@ -52,7 +52,7 @@ class Sudoku:
             # column neighbours
             neighbours.add((i, col))
 
-        # blocks neighbours
+        # block neighbours
         first_row, first_col = (row // 3) * 3, (col // 3) * 3
         for i in range(first_row, first_row + 3):
             for j in range(first_col, first_col + 3):
@@ -157,3 +157,17 @@ class Sudoku:
                     self.empty_cells = set()
                     return True
         return False
+
+def sudoku_solver(sudoku):
+    """
+    Solves a Sudoku puzzle and returns its unique solution.
+    Wraps the Sudoku class to include initial/final state validation.
+    """
+    game = Sudoku(sudoku)
+
+    # checks initial state, initialize domains, solves the puzzle, and makes a final sanity check
+    if game.check_state() and game.initialize_domains() and game.backtracking() and game.check_state():
+        return game.board
+    else:
+        # if the game is impossible, returns a -1 matrix
+        return np.full((9, 9), -1)
